@@ -1,0 +1,107 @@
+{
+  "model_type": "RandomForestClassifier (80 trees, max_depth=10, min_samples_leaf=20) + Fast-Forest Runner",
+  "features": [
+    "gyro_rms_dps",
+    "gyro_hp_rms_dps",
+    "dyn_accel_rms_g",
+    "dominant_freq_hz",
+    "gesture_band_ratio",
+    "tremor_band_ratio",
+    "bpm",
+    "voice_db",
+    "pitch_cv"
+  ],
+  "dataset_note": "Trained/tested on synthetic 8-state benchmark; real & hybrid rows held out separately.",
+  "synthetic_train_rows": 240000,
+  "synthetic_test_rows": 60000,
+  "fast_inference_ms": 0.3204,
+  "sklearn_inference_ms": 96.675,
+  "metrics_8class": {
+    "accuracy": 0.99643,
+    "macro_f1": 0.99643,
+    "weighted_f1": 0.99643,
+    "macro_precision": 0.99643,
+    "macro_recall": 0.99643,
+    "macro_roc_auc": 0.99998,
+    "log_loss": 0.021
+  },
+  "metrics_binary": {
+    "accuracy": 0.99822,
+    "precision": 0.99876,
+    "recall": 0.99887,
+    "f1": 0.99881,
+    "macro_f1": 0.99762,
+    "brier_score": 0.00174
+  },
+  "real_hardware_holdout": {
+    "hybrid_real_imu": {
+      "samples": 284,
+      "expected_class": "STEADY",
+      "accuracy": 1.0,
+      "predicted_distribution": {
+        "STEADY": 284
+      }
+    },
+    "hybrid_real_shake": {
+      "samples": 1,
+      "expected_class": "SHAKE_T",
+      "accuracy": 1.0,
+      "predicted_distribution": {
+        "SHAKE_T": 1
+      }
+    },
+    "hybrid_real_tremor": {
+      "samples": 9,
+      "expected_class": "TREMOR_M",
+      "accuracy": 0.7778,
+      "predicted_distribution": {
+        "TREMOR_M": 7,
+        "SHAKE_T": 2
+      }
+    },
+    "real_imu_high_bpm": {
+      "samples": 18,
+      "expected_class": "HI_PULSE",
+      "accuracy": 1.0,
+      "predicted_distribution": {
+        "HI_PULSE": 18
+      }
+    },
+    "real_imu_steady": {
+      "samples": 3,
+      "expected_class": "STEADY",
+      "accuracy": 1.0,
+      "predicted_distribution": {
+        "STEADY": 3
+      }
+    }
+  },
+  "feature_importances": {
+    "gyro_rms_dps": 0.20247,
+    "gyro_hp_rms_dps": 0.17682,
+    "dyn_accel_rms_g": 0.107,
+    "dominant_freq_hz": 0.0334,
+    "gesture_band_ratio": 0.0704,
+    "tremor_band_ratio": 0.09452,
+    "bpm": 0.15149,
+    "voice_db": 0.10445,
+    "pitch_cv": 0.05945
+  },
+  "calibration_baseline": {
+    "updated_at": "2026-12-23T22:46:57",
+    "normal_windows": 305,
+    "gyro_rms_base": 0.3496,
+    "gyro_rms_std": 0.3338,
+    "gyro_hp_base": 0.2263,
+    "dyn_accel_base": 0.0067,
+    "dyn_accel_std": 0.00331,
+    "bpm_base": 75.0,
+    "spo2_base": 98.0,
+    "voice_db_base": -18.0,
+    "pitch_hz_base": 155.0,
+    "pitch_cv_base": 0.1,
+    "max30100_ir_threshold": 26255,
+    "max30100_red_threshold": 8492
+  },
+  "runtime_seconds": 254.1
+}
