@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NEXTRONIC AI — Presentation, Voice &amp; Language Coaching Platform</title>
+  <title>Presento</title>
   <style>
     :root {
       --bg: #050a14;
@@ -296,9 +296,9 @@
   <!-- TOP BAR -->
   <header class="topbar">
     <div class="brand">
-      <div class="brand-logo" id="brandBadge">NX</div>
+      <div class="brand-logo" id="brandBadge">PR</div>
       <div>
-        <h1 id="brandTitle">NEXTRONIC AI — Smart Presentation &amp; Language Platform</h1>
+        <h1 id="brandTitle">Presento — Smart Presentation &amp; Language Platform</h1>
         <p id="netInfo">Dual-MPU Kinematics &middot; MAX30100/102 Bedside PPG &middot; Voice Tone (Hz) &middot; 8-State Fast-Forest ML &middot; Gemini Live</p>
       </div>
     </div>
@@ -1302,7 +1302,7 @@
     if (!p) return;
     if (p.brand) {
       document.getElementById("brandBadge").textContent = p.brand.badge;
-      document.getElementById("brandTitle").textContent = `${p.brand.name} AI — Smart Presentation & Language Platform`;
+      document.getElementById("brandTitle").textContent = `${p.brand.name} — Smart Presentation & Language Platform`;
     }
     if (p.network) document.getElementById("netInfo").textContent = `Wi-Fi: http://${p.network.ip}:${p.network.http_port} · Dual-MPU · MAX30100/102 Bedside PPG · Voice Hz · Fast-Forest ML · Gemini Live`;
     if (p.states) buildSimButtons(p.states);
